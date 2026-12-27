@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КРУТОЙ САЙТ</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0a0a1a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Анимированный фон */
+    .bg-glow {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(120, 0, 255, 0.3), transparent 40%),
+                  radial-gradient(circle at 70% 60%, rgba(0, 200, 255, 0.25), transparent 40%),
+                  radial-gradient(circle at 50% 80%, rgba(255, 0, 150, 0.2), transparent 40%);
+      animation: rotate 20s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Шапка */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #a855f7, #06b6d4, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #a855f7;
+    }
+
+    /* Герой-секция */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 8vw, 90px);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff 0%, #a855f7 50%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 1s ease;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 22px);
+      color: #aaa;
+      max-width: 600px;
+      margin: 25px 0 40px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 42px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #a855f7, #06b6d4);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
+      animation: fadeUp 1.4s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 45px rgba(6, 182, 212, 0.8);
+    }
+
+    /* Карточки */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 35px 25px;
+      text-align: center;
+      transition: transform 0.4s, background 0.4s, box-shadow 0.4s;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px rgba(168, 85, 247, 0.3);
+    }
+
+    .card .icon {
+      font-size: 48px;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .card p {
+      color: #999;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Футер */
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+      font-size: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Скролл-бар */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a1a; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#a855f7, #06b6d4);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="logo">⚡ КРУТО</div>
+    <nav>
+      <a href="#features">Фишки</a>
+      <a href="#about">О нас</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Этот сайт<br>просто крутой</h1>
+    <p>Градиенты, анимации, неон и вайб будущего. Всё, что нужно для восхищения.</p>
+    <a href="#features" class="btn">Погнали 🚀</a>
+  </section>
+
+  <section id="features" class="cards">
+    <div class="card">
+      <span class="icon">🎨</span>
+      <h3>Дизайн</h3>
+      <p>Современные градиенты и стеклянные панели. Выглядит дорого.</p>
+    </div>
+    <div class="card">
+      <span class="icon">⚡</span>
+      <h3>Скорость</h3>
+      <p>Чистый CSS без фреймворков. Загружается мгновенно.</p>
+    </div>
+    <div class="card">
+      <span class="icon">✨</span>
+      <h3>Анимации</h3>
+      <p>Плавные переходы, свечение и реакция на наведение.</p>
+    </div>
+    <div class="card">
+      <span class="icon">📱</span>
+      <h3>Адаптив</h3>
+      <p>Идеально смотрится на телефоне, планшете и мониторе.</p>
+    </div>
+  </section>
+
+  <footer id="about">
+    Сделано с 🔥 и чистой магией CSS
+  </footer>
+</body>
+</html>
